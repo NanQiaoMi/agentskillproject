@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check AgentFlow Python syntax
+        run: python3 -m py_compile .agentflow/agentflow.py .agentflow/sync_skills.py .agentflow/native/agentflow_native.py
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: mimicode-desktop/package-lock.json
+
+      - name: Install mimicode-desktop dependencies
+        working-directory: mimicode-desktop
+        run: npm ci --ignore-scripts
+
+      - name: Typecheck and build mimicode-desktop
+        working-directory: mimicode-desktop
+        run: npm run build

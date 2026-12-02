@@ -16,13 +16,21 @@ AgentFlow 是一套专为本地多智能体协作设计的**极简、高强度�
 
 项目内置基于 Tauri + React 的桌面端可视化控制台（`mimicode-desktop`），支持多智能体编排、任务看板追踪与本地对话驱动：
 
-| 对话与欢迎工作台 | 多智能体角色矩阵 |
+| 对话与欢迎工作台 | 对话指令与任务派发输入 |
 | :---: | :---: |
-| ![MIMIcode Studio 对话工作台](docs/images/chat-welcome.png) | ![MIMIcode Studio 智能体矩阵](docs/images/agents-collab.png) |
+| ![MIMIcode Studio 对话工作台](docs/images/chat-welcome.png) | ![MIMIcode Studio 对话输入](docs/images/chat-active-conversation.png) |
 
-| 任务看板与状态流转 |
-| :---: |
-| ![MIMIcode Studio 任务看板](docs/images/tasks-board.png) |
+| 多智能体角色矩阵 | 画布式智能体编排详情 |
+| :---: | :---: |
+| ![MIMIcode Studio 智能体矩阵](docs/images/agents-collab.png) | ![MIMIcode Studio 画布编排](docs/images/agent-orchestration-detail.png) |
+
+| 任务看板与状态流转 | 新建任务与详情抽屉 |
+| :---: | :---: |
+| ![MIMIcode Studio 任务看板](docs/images/tasks-board.png) | ![MIMIcode Studio 任务抽屉](docs/images/task-drawer.png) |
+
+| 提示词与技能中心 (Prompts Hub) | 系统设置与模型密钥管理 |
+| :---: | :---: |
+| ![MIMIcode Studio 提示词中心](docs/images/skills-marketplace.png) | ![MIMIcode Studio 系统设置](docs/images/settings-page.png) |
 
 ### 多智能体协作架构
 
